@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conversa em Beta</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23cf4635' d='M12 21 3 12C-1 7 5 1 12 7c7-6 13 0 9 5z'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Jogo de cartas de conversa para duas pessoas em um só celular, com casos para julgar, previsões, conquistas e um recibo no final. Visual de baralho editorial com personagens em pixel art.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400,100&family=Pixelify+Sans&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#eadbc0;--ink:#3d1820;--wine:#672531;--red:#cf4635;--card:#fbf6ec;--cink:#3d1820;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1117;--ink:#f3e7d0;--wine:#8c3443}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a1117;--ink:#f3e7d0;--wine:#8c3443}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:430px;margin:auto;padding:18px;min-height:100vh;display:flex;flex-direction:column;gap:14px;text-align:center}
+h1,h2,.q{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.08}h1{font-size:3.5rem;font-weight:800}h2{font-size:1.9rem}
+.px{font-family:'Pixelify Sans',monospace}p{margin:0}
+button,input{font:600 1rem Figtree,system-ui,sans-serif}
+button{background:var(--wine);color:#fbf6ec;border:0;border-radius:10px;padding:13px;cursor:pointer;box-shadow:0 4px 0 #0004;display:flex;gap:8px;align-items:center;justify-content:center}
+button:active{transform:translateY(3px);box-shadow:none}button:focus-visible{outline:3px solid var(--red)}button:disabled{opacity:.45}
+.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--wine)}
+svg{width:1.3em;height:1.3em;fill:currentColor;flex:none}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deck{flex-direction:column;background:var(--card);color:var(--cink);border:2px solid var(--wine);padding:18px 8px}.deck svg{width:2em;height:2em;color:var(--red)}
+.card{background:var(--card);color:var(--cink);border-radius:20px;padding:18px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 12px 26px #0003;animation:flip .55s cubic-bezier(.2,.8,.3,1.2)}
+.card header{display:flex;justify-content:space-between;color:var(--red);font-family:'Pixelify Sans',monospace}
+.q{font-size:1.45rem;line-height:1.25}
+.back{background:var(--wine);color:#fbf6ec;align-items:center;justify-content:center;cursor:pointer}.back svg{width:80px;height:80px;animation:bob 1.6s ease-in-out infinite}
+@keyframes flip{from{transform:perspective(900px) rotateY(95deg) scale(.9)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(8deg)}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.who{display:flex;justify-content:center;align-items:flex-end;gap:36px}.who figure{margin:0}.who svg{animation:bob 3s ease-in-out infinite}
+.bd{display:flex;justify-content:center;align-items:flex-end;align-self:center;min-width:116px;padding:0 14px 8px;border-radius:60px 60px 12px 12px;background:linear-gradient(#b45f4a 84%,#8f4737 84%)}
+#av{position:fixed;z-index:4;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:62px;height:62px;border-radius:50%;overflow:hidden;background:#b45f4a;border:3px solid #fbf6ec;box-shadow:0 4px 10px #0005;display:none}
+.av #av{display:block}.av main{padding-top:84px}#av svg{width:100%;height:100%;animation:pop .4s}
+.who figure+figure svg{animation-delay:-1.5s}
+.pick{background:var(--card);color:var(--cink);flex-direction:column;border:3px solid transparent}.pick.on{border-color:var(--red)}
+input{width:100%;padding:11px;border-radius:8px;border:2px solid var(--wine);background:var(--card);color:var(--cink);text-align:center}
+#act>b,#act>.card,#act>button:only-child{grid-column:1/-1}
+#hm{position:fixed;z-index:4;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:48px;height:48px;padding:0;border-radius:50%;display:none}
+.hm #hm{display:flex}.hm main{padding-top:72px}.hm.av main{padding-top:84px}
+#toast{pointer-events:none;position:fixed;left:16px;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:400px;margin-inline:auto;background:var(--card);color:var(--cink);border:2px solid var(--red);border-radius:12px;padding:12px;display:none;gap:10px;align-items:center;animation:pop .4s;z-index:5}
+.receipt{background:#fffdf8;color:#222;padding:22px;font-family:'Pixelify Sans',monospace;animation:print 1.4s steps(18);box-shadow:0 8px 20px #0003}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}}
+.receipt div{display:flex;justify-content:space-between;border-bottom:1px dashed #999;padding:6px 0;gap:10px;text-align:left}
+.stars{justify-content:center;gap:2px}.stars button{background:none;box-shadow:none;color:#e5a21c;padding:4px;font-size:2rem}
+#send{transition:transform .25s;align-self:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"></main><div id="toast" role="status"></div><div id="av"></div><button id="hm" aria-label="Menu principal" onclick="home()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg></button>
+<script>
+const P={heart:'M12 21 3 12C-1 7 5 1 12 7c7-6 13 0 9 5z',bolt:'M13 2 4 14h7l-1 8 10-13h-7z',fire:'M12 2c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 3 2 3 2-3 0-6 2-10z',globe:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM4 11h4c0-3 1-5 2-6a8 8 0 0 0-6 6zm6 0h4c0-3-1-5-2-6-1 1-2 3-2 6zm6 0h4a8 8 0 0 0-6-6c1 1 2 3 2 6zm-6 2c0 3 1 5 2 6 1-1 2-3 2-6z',star:'m12 2 3 6.5 7 .8-5 5 1.3 7L12 17.8 5.700 21.300 7 14.300l-5-5 7-.8z',mix:'M3 6h4l10 10h2v-3l4 4-4 4v-3h-4L5 8H3zm0 10h2l3-3 1.500 1.500L6 18H3zM15 6h4V3l4 4-4 4V8h-2l-3 3-1.500-1.500z'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const V={court:'Red flag|Desrespeito|Tudo bem|Depende',min:'O mínimo|Tratamento de princesa|Depende',hot:'Concordo|Discordo|Depende'};
+const L=s=>s.trim().split('\n').map(l=>l.split('~'));
+const D={
+bate:['Bate-bola','bolt',L(`Rodízio~Último pedaço de pizza na mesa e os dois querem. Divide, disputa no par ou ímpar ou oferece fingindo que não queria?
+Cinema~Pipoca doce, salgada ou misturada? E quem come tudo antes de acabarem os trailers?
+Áudio~Chega um áudio de 4 minutos da sua melhor amizade. Ouve na hora, acelera no 2x ou responde “depois eu vejo”?
+Karaokê~Te entregam o microfone agora, com o grupo do voluntariado inteiro olhando. Que música você canta?
+Cinco segundos~Uma semana sem celular ou um mês sem doce? Responda já.
+Pix surpresa~Caem R$ 500 na sua conta que só podem ser gastos hoje, com você. O que você compra primeiro?
+Despertador~São 6h de sábado e te chamam para ver o nascer do sol. Você vai, vai reclamando ou desliga o celular?
+Barata~Aparece uma barata voadora no quarto. Qual é o seu plano, passo a passo?
+Formatura~Qual momento do ensino médio você reprisaria amanhã, e qual você apagaria sem pensar?`)],
+hot:['Hot Takes','fire',L(`Pontualidade~Chegar 15 minutos atrasado sem avisar é falta de consideração, mesmo sem nada marcado depois.
+Abacaxi~Pizza de abacaxi é boa e quem critica nunca deu uma chance de verdade.
+Spoiler~Contar o final de um filme que saiu há mais de um ano não é spoiler.
+Visualizou~Visualizar e responder só no dia seguinte é pior do que nem abrir a mensagem.
+Sobremesa~Quem diz “não quero sobremesa” perde o direito de provar a sua.
+Dublado~Filme dublado no cinema é melhor porque você olha para a cena, não para a legenda.
+Parabéns~Mandar só “parabéns, tudo de bom” para um amigo próximo é quase uma ofensa.
+Fotos~Tirar vinte fotos da comida antes de deixar os outros comerem deveria dar multa.
+Chimarrão~Recusar um chimarrão oferecido com carinho é uma pequena desfeita.`),V.hot],
+big:['Big Questions','globe',L(`Intercâmbio~Você ganha bolsa integral em outro país por quatro anos, com embarque em 30 dias. Vai? O que quase te faria ficar?
+Proposta~Um emprego paga o triplo vendendo algo inútil. O outro paga pouco e muda a vida de quem você atende. Qual assina?
+Orçamento~Você é prefeito de Gravataí e só tem verba para uma obra: ônibus, escola, posto de saúde ou enchentes. Qual?
+Dois anos~Seu projeto para ajudar idosos não decolou depois de dois anos. Insiste, muda tudo ou encerra?
+Robô~Uma IA faz em segundos a profissão que você ia estudar. Você muda de curso ou aposta que ainda dá?
+Crédito~Alguém apresenta sua ideia como se fosse dela e é aplaudido. Você fala na hora, depois ou deixa passar?
+Domingo aos 30~Descreva seu domingo aos 30 anos: onde acorda, quem está na mesa e o que tem para o almoço.
+Amizade~Sua melhor amizade vai largar tudo por um namoro de dois meses. Você fala o que pensa mesmo arriscando a amizade?`)],
+court:['Green Flags: tribunal','heart',L(`O ex ressurge~Um ex some por um ano e manda “oi, sumido(a)”. A pessoa comprometida responde sem flertar, mas animada, e conversa por três dias.
+Antiga paixão~Ele almoça a sós toda semana com a melhor amiga, de quem já gostou. Diz que isso ficou no passado.
+Curtidas~Ela curte toda foto sem camisa do mesmo cara da academia. Nunca mandou mensagem.
+Piada~No almoço de família, ele faz graça do jeito que ela come. Todos riem, ela não. Ele diz que era brincadeira.
+Gelo~Depois de uma briga, ela fica dois dias sem responder e não avisa que precisa de um tempo.
+Senha~Ele pede a senha do celular “só por confiança”. Ela não tem nada a esconder, mas diz não.
+Plantão do amigo~O casal tem um problema e, antes de falar com o parceiro, a pessoa conta cada detalhe no grupo dos amigos.
+Festa surpresa~Ele detesta festa. Ela organiza uma surpresa com trinta pessoas porque “no fundo ele vai amar”.
+Cancelamento~Pela terceira vez, ele desmarca o sábado em cima da hora porque os amigos chamaram para o futebol.
+Série~Ela assistiu sozinha a três episódios da série que os dois viam juntos e fingiu surpresa depois.`),V.court],
+min:['Mínimo ou princesa?','star',L(`Chegou bem?~Depois do encontro, ele espera acordado até ela avisar que chegou em casa.
+Guarda-chuva~Só tem um. Ele entrega para ela e volta encharcado.
+Bombom~Ela comentou um doce favorito há três semanas. Ele aparece com uma caixa, sem data especial.
+Porta do carro~Ele dá a volta no carro só para abrir a porta, toda vez.
+Prova~No dia do vestibular, ela manda boa sorte cedo e lembra de perguntar depois como foi.
+Roteiro~Ele escolhe o lugar, reserva, confere o ônibus e só pede: “esteja pronta às 7”.
+Lado da rua~Ele troca de lado na calçada para ficar perto dos carros.
+Flores~Flores numa terça-feira qualquer, colhidas no caminho.
+Cadarço~Ele se abaixa no meio do shopping para amarrar o tênis dela.`),V.min],
+wild:['Wild Cards','mix',L(`Leitor de mentes~Antes de ouvir: adivinhe qual lanche a outra pessoa pediria agora.~p
+Previsão~Adivinhe: num apocalipse, a outra pessoa lidera, cozinha ou é a primeira a sumir?~p
+Mesmo cérebro~Contem até três e digam juntos uma cidade para passar o fim de semana.~p
+Advogado~Quem está na vez tem 30 segundos para defender que desmarcar um rolê para dormir é um ato nobre.
+Duas verdades~Conte três histórias suas, uma inventada. A outra pessoa caça a mentira.~p
+Cena~Vocês perdem o último ônibus depois do cinema e chove. Um começa a história, o outro termina.
+Virada~Quem está na vez inventa uma pergunta para a outra pessoa. Não vale repetir carta.
+Elogio relâmpago~Diga uma coisa que você notou na ação de Natal sobre a outra pessoa.
+Plot twist~O que aconteceu desde a festa que você realmente não esperava?`)]};
+const C=[{n:'Bernardo Renner',head:'-1 0 10 10',pal:'644c11 c39f81 fffafa 150f02 0e1548 060b2f 906f54 000000 060606 dbdbdb',px:'.aaaaaa. aaaaaaaa abbaabba bcdbbdcb bcdbbdcb bbbbbbbb bbdbbdbb .bbddbb. ..bbbb.. eefggfee eeeffeee bbeeeebb bbeeeebb bbeeeebb .beeeeb. ..hhhh.. ..hihh.. ..hihh.. ..cjcc.. .ccjccc.'},{n:'Luiza Portal',head:'1 0 10 10',pal:'d7b45e ffd7b6 fffafa 6e8b89 dfae92 c0e2e0 c39f81 0e1548 060b2f dbdbdb',px:'...aaaaaa... ..aaaaaaaa.. ..aaabbaaaa. .aabbbbbbaa. .abcdbbdcba. .abcdbbdcba. .abbbbbbbba. .abbebbebba. .aabbeebbaa. .aaabbbbaaa. aaffdggdffaa .abbfddffba. ..bbffffbb.. ..bbffffbb.. ...bffffb... ....hffh.... ....hihh.... ....hihh.... ....hihh.... ....cjcc.... ...ccjccc...'}];
+function face(c,s,vb){let R=c.px.split(' '),p=c.pal.split(' '),w=R[0].length,h=R.length,o='';
+R.forEach((l,y)=>[...l].forEach((k,x)=>{if(k!='.')o+=`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="#${p[k.charCodeAt()-97]}"/>`}));
+return `<svg viewBox="${vb||`0 0 ${w} ${h}`}" shape-rendering="crispEdges"${vb?'':` style="width:${w*s/21}px;height:${h*s/21}px"`} role="img" aria-label="${c.n}">${o}</svg>`}
+const frame=(c,s)=>`<span class="bd" style="height:${s+26}px">${face(c,s)}</span>`;
+const $=s=>document.querySelector(s),av=i=>{document.body.classList.toggle('av',i!=null);$('#av').innerHTML=i!=null?face(C[i],0,C[i].head):''},show=h=>{av();document.body.classList.add('hm');$('#app').innerHTML=h;scrollTo(0,0);try{localStorage.beta=JSON.stringify({S,names,first})}catch{}};
+const on=(s,f)=>document.querySelectorAll(s).forEach((e,i)=>e.onclick=()=>f(e,i));
+const A={open:['Créditos iniciais','Primeira carta respondida'],mind:['Leitor de mentes','Acertou uma previsão'],obj:['Protesto!','Discordaram em três vereditos'],same:['Mesmo cérebro','Três vereditos iguais'],more:['Só mais uma','Três complementos na mesma carta'],pass:['Sem saída','Alguém gastou os dois passes'],deep:['Mergulho fundo','Uma carta rendeu cinco minutos'],yap:['Tagarelas certificados','Mais complementos do que cartas']};
+let names=[C[0].n.split(' ')[0],C[1].n.split(' ')[0]],first=0,S,T;
+const fresh=()=>S={n:0,diff:0,same:0,hit:0,more:0,passes:[2,2],got:[],used:[],turn:first};fresh();
+try{let d=JSON.parse(localStorage.beta);S=d.S;names=d.names;first=d.first}catch{}
+function win(k){if(S.got.includes(k))return;S.got.push(k);let t=$('#toast');t.innerHTML=ic('star')+`<span><b>${A[k][0]}</b><br>${A[k][1]}</span>`;t.style.display='flex';clearTimeout(T);T=setTimeout(()=>t.style.display='none',2600)}
+const figs=s=>`<div class="who">${C.map((c,i)=>`<figure>${frame(c,s)}<figcaption class="px">${names[i]}</figcaption></figure>`).join('')}</div>`;
+function home(){show(`<p class="px" style="margin-top:6vh">build 001, feito para duas pessoas</p><h1>Conversa em Beta</h1><p>Um pequeno experimento sobre quem ainda está se descobrindo. Sem respostas erradas.</p>${figs(150)}${S.n||S.used.length?'<button class="alt" id="ct">Continuar partida</button>':''}<button id="go">${ic('heart')}Iniciar experimento</button>`);document.body.classList.remove('hm');if(S.n||S.used.length)$('#ct').onclick=menu;$('#go').onclick=()=>{let m=['Inicializando dois jogadores...','Carregando perguntas comprometedoras...','Calibrando o nível de vergonha...','Sistema pronto. Boa sorte.'],i=0;(function n(){if(i==4)return setup();show(`<div class="card back" style="margin-top:20vh">${ic('heart')}<p class="px">${m[i++]}</p></div>`);document.body.classList.remove('hm');setTimeout(n,750)})()}}
+function setup(){show(`<h2>Quem começa?</h2><div class="row">${C.map((c,i)=>`<button class="pick ${i==first?'on':''}">${frame(c,130)}<b>${c.n}</b></button>`).join('')}</div><p>Apelidos, se quiserem:</p>${names.map(n=>`<input maxlength="14" aria-label="Apelido" value="${n.replace(/"/g,'&quot;')}">`).join('')}<button id="go">Escolher baralho</button>`);
+on('.pick',(e,i)=>{first=i;document.querySelectorAll('.pick').forEach((b,j)=>b.classList.toggle('on',i==j))});
+$('#go').onclick=()=>{document.querySelectorAll('input').forEach((e,i)=>names[i]=e.value.replace(/[<>&]/g,'').trim()||names[i]);fresh();menu()}}
+function menu(){let k=[...Object.keys(D),'all'];show(`<h2>Escolham o baralho</h2><div class="grid">${k.map(x=>`<button class="deck">${ic(x=='all'?'mix':D[x][1])}${x=='all'?'Versão híbrida':D[x][0]}<small>${(n=>n?n+' restantes':'completo')((x=='all'?Object.keys(D):[x]).reduce((a,d)=>a+left(d),0))}</small></button>`).join('')}</div>${S.n?'<button id="end">Ver recibo</button>':''}<button class="alt" id="pc">Pós-créditos</button>${S.rated?'<button class="alt" id="rt">Avaliar o software de novo</button>':''}${Object.keys(D).some(left)?'':'<button class="alt" id="re">Embaralhar tudo de novo</button>'}`);if(S.rated)$('#rt').onclick=rate;if($('#re'))$('#re').onclick=()=>{S.used=[];menu()};on('.deck',(e,i)=>draw(k[i]));if(S.n)$('#end').onclick=report;$('#pc').onclick=post}
+function draw(k){let ks=k=='all'?Object.keys(D):[k],pool=ks.flatMap(d=>D[d][2].map(c=>({d,c}))).filter(x=>!S.used.includes(x.c[0]));
+if(!pool.length)return done(k);
+let {d,c}=pool[Math.random()*pool.length|0];
+show(`<p class="px">vez de ${names[S.turn]}</p><button class="card back">${ic(D[d][1])}<b>Toque para virar</b></button><button class="alt">Trocar baralho</button>`);
+av(S.turn);$('.back').onclick=()=>card(k,d,c);$('.alt').onclick=menu}
+function left(d){return D[d][2].filter(c=>!S.used.includes(c[0])).length}
+function done(k){let ks=Object.keys(D),i=ks.indexOf(k),nx=[...ks.slice(i+1),...ks.slice(0,i+1)].find(left);
+if(nx){show(`<div style="margin-top:10vh;animation:pop .5s"><h2>Baralho completo</h2><p>Vocês zeraram ${D[k][0]}. Não sobrou nenhuma carta aqui.</p></div><button id="nx">${ic(D[nx][1])}Ir para ${D[nx][0]}</button><button class="alt" id="mn">Escolher outro baralho</button>`);$('#nx').onclick=()=>draw(nx);$('#mn').onclick=menu}
+else{show(`<div id="fim" style="margin-top:6vh;animation:pop .6s">${figs(130)}<h1>Zeraram tudo!</h1><p>Parabéns, ${names.join(' e ')}. As ${S.used.length} cartas saíram da mesa. Imprimindo o recibo...</p></div><button id="rc">Ver recibo agora</button>`);$('#rc').onclick=report;let f=$('#fim');setTimeout(()=>f.isConnected&&report(),4500)}}
+function card(k,d,c){S.used.push(c[0]);let opts=D[d][3],pred=c[2]=='p',votes=[],extra=0,t0=Date.now(),me=S.turn;
+show(`<div class="card"><header><span>${D[d][0]}</span>${ic(D[d][1])}</header><h2>${c[0]}</h2><p class="q">${c[1]}</p><small>${d=='min'?'Mínimo ou tratamento de princesa?':d=='court'?'Qual é o veredito?':d=='hot'?'Concordam?':'Vez de '+names[me]}</small></div><div id="act" style="display:grid;gap:8px;grid-template-columns:1fr 1fr"></div><div class="row"><button class="alt" id="ps">Passar (${S.passes[me]})</button><button class="alt" id="mn">Baralhos</button></div>`);
+av(me);$('#mn').onclick=menu;$('#ps').disabled=!S.passes[me];
+$('#ps').onclick=()=>{if(!--S.passes[me])win('pass');S.turn^=1;draw(k)};
+const next=()=>{S.n++;win('open');if(Date.now()-t0>3e5)win('deep');if(S.more>S.n)win('yap');S.turn^=1;draw(k)};
+function after(msg){av(me);$('#ps').style.display='none';$('#act').innerHTML=`${msg}<button class="alt" id="mo">Quero saber mais</button><button id="nx">Próxima carta</button>`;$('#nx').onclick=next;$('#mo').onclick=()=>{S.more++;if(++extra==3)win('more');$('#mo').textContent=['O que te faria mudar de resposta?','Isso já aconteceu perto de você?','E se fosse com vocês, o que diria primeiro?'][(extra-1)%3]}}
+function vote(p){let who=p?me^1:me;av(who);$('#act').innerHTML=`<b>${names[who]}, vote em segredo</b>`+opts.split('|').map(o=>`<button>${o}</button>`).join('');on('#act button',e=>{votes.push(e.textContent);if(!p){$('#act').innerHTML=`<button>Passe o celular para ${names[me^1]} e toque</button>`;av(me^1);$('#act button').onclick=()=>vote(1)}else{let eq=votes[0]==votes[1];if(eq){if(++S.same==3)win('same')}else if(++S.diff==3)win('obj');after(`<div class="card" style="min-height:0"><p>${names[me]}: <b>${votes[0]}</b><br>${names[me^1]}: <b>${votes[1]}</b></p><h2>${eq?'Veredito unânime':'Defendam suas teses'}</h2></div>`)}})}
+if(opts)vote(0);else if(pred){$('#act').innerHTML='<button id="y">Acertou</button><button class="alt" id="nn">Errou</button>';$('#y').onclick=()=>{S.hit++;win('mind');after('<b>Intuição suspeita.</b>')};$('#nn').onclick=()=>after('<b>Direito a uma pergunta extra.</b>')}else after('')}
+function report(){show(`<div class="receipt"><h2 class="px">Conversa em Beta</h2><p>recibo experimental nº 001<br>${names.join(' + ')}</p>${[['Cartas respondidas',S.n],['Debates iniciados',S.diff],['Vereditos iguais',S.same],['Previsões certas',S.hit],['Complementos',S.more],['Descobertas inesperadas','∞'],['Compatibilidade','incalculável']].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<p>Dados insuficientes. Recomenda-se continuar a pesquisa.</p></div><h2>Conquistas</h2>${Object.keys(A).map(k=>`<div class="row" style="opacity:${S.got.includes(k)?1:.35};text-align:left;align-items:center">${ic('star')}<span style="flex:8"><b>${A[k][0]}</b><br>${A[k][1]}</span></div>`).join('')}<p class="q">Última carta: o que você descobriu hoje sobre a outra pessoa e não imaginava?</p><button id="r">Avaliar o software</button><button class="alt" id="b">Continuar jogando</button>`);$('#r').onclick=rate;$('#b').onclick=menu}
+function rate(){show(`<h2>Como foi usar este software?</h2><p>Avaliação do aplicativo, por um sistema totalmente imparcial.</p><div class="row stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} estrelas">${ic('star')}</button>`).join('')}</div><p id="m" aria-live="polite" style="min-height:3em">Satisfação atual: 100%, verificada por um desenvolvedor nada tendencioso.</p><button id="send">Enviar 5 estrelas</button><div style="height:150px"></div>`);
+let v=5,n=0,b=$('#send'),st=document.querySelectorAll('.stars button'),paint=()=>st.forEach((s,i)=>s.style.opacity=i<v?1:.2);
+const run=()=>{if(v==5)return;n++;if(n>5){v=5;n=0;paint();b.style.transform='';$('#m').textContent='Nota incomum detectada. Recalculando a sua satisfação... Pronto, eram 5.';return}b.style.transform=`translate(${(n%2?1:-1)*(40+Math.random()*30)}px,${30+Math.random()*90}px) rotate(${n%2?8:-8}deg)`;$('#m').textContent=['Ops, o botão discorda.','Tem certeza? Ele não tem.','Esse critério precisa ser revisto.','O estagiário sumiu com o botão.','Quase. Só que não.'][n-1]};
+on('.stars button',(e,i)=>{v=i+1;paint();run()});b.onpointerenter=e=>e.pointerType=='mouse'&&run();
+b.onclick=()=>{if(v<5)return run();S.rated=1;show(`<div style="margin-top:14vh;animation:pop .6s">${figs(140)}<h1>Obrigado!</h1><p>Sua opinião espontânea, livre e sem alternativas foi registrada. O desenvolvedor está emocionado.</p><p><small>Curiosidade: avalie de novo e tente dar menos estrelas.</small></p></div><button id="p">Abrir pós-créditos</button><button class="alt" id="ag">Avaliar de novo</button><button class="alt" id="h">Voltar aos baralhos</button>`);$('#ag').onclick=rate;$('#p').onclick=post;$('#h').onclick=menu}}
+function post(){let q=['Qual cena de Doomsday você vai continuar comentando amanhã?','Você sobreviveria nesse filme? Qual seria sua função na equipe?','Diga sua teoria mais absurda sobre o que vem depois.','De zero a dez, o filme. E qual foi a melhor parte do dia?'],i=-1;(function n(){i++;show(`<h2>Cena pós-créditos</h2><p class="px">abra somente depois do filme</p><div class="card"><p class="q">${q[i]||'Fim do experimento? Não necessariamente.'}</p></div><button id="n">${i<4?'Próxima':'Voltar aos baralhos'}</button>`);$('#n').onclick=i<4?n:menu})()}
+home();
+</script></body></html>
